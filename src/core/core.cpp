@@ -678,8 +678,10 @@ struct System::Impl {
         Common::ShutdownWatch::Step("teardown: host1x, CPU manager, kernel");
         host1x_core.reset();
         perf_stats.reset();
+        Common::NoteShutdownProgress();
         cpu_manager.Shutdown();
         debugger.reset();
+        Common::NoteShutdownProgress();
         {
             // The general channel's event is a kernel object made on first use. Left for ~Impl,
             // it closed at exit() on a kernel already shut down. Its queued data stays for the
@@ -690,6 +692,7 @@ struct System::Impl {
         }
         kernel.Shutdown();
         Kernel::ClearGuestWaitsForHangReport();
+        Common::NoteShutdownProgress();
         stop_event = {};
         Network::RestartSocketOperations();
 
